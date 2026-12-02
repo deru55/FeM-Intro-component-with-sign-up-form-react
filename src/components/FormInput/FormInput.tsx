@@ -2,7 +2,17 @@ import errorIcon from "../../assets/images/icon-error.svg";
 
 import "./formInput.css";
 
-const FormInput = ({ type = "text", name, value, placeholder, onChange, errorMsg, ariaLabel }) => {
+interface FormInputProps {
+  type?: string;
+  name: string;
+  value: string;
+  placeholder: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  errorMsg: string;
+  ariaLabel: string;
+}
+
+const FormInput = ({ type = "text", name, value, placeholder, onChange, errorMsg, ariaLabel }: FormInputProps) => {
   const hasError = Boolean(errorMsg);
 
   return (
