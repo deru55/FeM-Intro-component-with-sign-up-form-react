@@ -1,0 +1,50 @@
+main {
+  max-width: 37.5rem;
+
+  display: grid;
+  gap: var(--_space-16);
+}
+
+.intro,
+.signup {
+  display: grid;
+  gap: var(--_space-6);
+}
+
+.intro__title {
+  font-size: clamp(var(--_fs-3xl), 1.479rem + 1.69vw, var(--_fs-5xl));
+  line-height: 1.2;
+}
+
+.signup__trial,
+.form {
+  background-color: var(--box-bg-color);
+  border-radius: var(--_radius-lg);
+  box-shadow: 0 8px 0 color-mix(in srgb, var(--_gray-900) 15%, transparent);
+}
+
+.signup__trial {
+  --box-bg-color: var(--_purple-700);
+
+  padding: var(--_space-5) var(--_space-12);
+
+  font-weight: var(--_fw-regular);
+}
+
+@media (min-width: 1024px) {
+  body {
+    background-image: url("./images/bg-intro-desktop.png");
+    background-position: center center;
+  }
+
+  main {
+    max-width: 72.5rem;
+
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .intro {
+    text-align: left;
+  }
+}

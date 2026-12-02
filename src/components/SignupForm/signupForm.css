@@ -1,0 +1,44 @@
+.form {
+  --box-bg-color: white;
+  --focus-color: var(--_purple-700); /* focus, caret */
+
+  padding: clamp(var(--_space-5), 0.81rem + 1.878vw, var(--_space-10));
+
+  display: grid;
+  gap: var(--_space-4);
+}
+
+.form__input,
+.form__submit-btn {
+  padding: clamp(var(--_space-3), 0.606rem + 0.616vw, var(--_space-4)) clamp(var(--_space-6), 1.211rem + 1.233vw, var(--_space-8));
+
+  font-weight: var(--_fw-semibold);
+
+  border-radius: var(--_radius-lg);
+}
+
+.form__submit-btn {
+  text-transform: uppercase;
+
+  color: white;
+
+  border: 0;
+  box-shadow: 0 4px 0 #31ba7f;
+  background-color: var(--_green-400);
+  cursor: pointer;
+}
+.form__submit-btn:hover {
+  background-color: hsl(154, 59%, 71%);
+}
+
+.form__terms {
+  font-size: var(--_fs-2xs);
+  font-weight: var(--_fw-regular);
+  color: var(--_purple-350);
+}
+
+.form__terms-link {
+  text-decoration: none;
+  color: var(--_red-400);
+  font-weight: var(--_fw-bold);
+}

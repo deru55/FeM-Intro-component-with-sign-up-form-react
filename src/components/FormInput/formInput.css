@@ -1,0 +1,54 @@
+.form__field {
+  --_error-icon-width: 24px;
+  --_error-icon-margin-inline: var(--_space-4);
+  --input-border-color: var(--_purple-350); /* input border */
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.form__field--error {
+  --_error-color: var(--_red-400);
+  --input-border-color: var(--_error-color);
+  --focus-color: var(--_error-color);
+}
+.form__field--error .form__input {
+  border-width: 2px;
+
+  color: var(--_error-color);
+}
+.form__field--error .form__input::placeholder {
+  color: transparent;
+}
+.form__field--error .form__error-icon {
+  display: block;
+}
+
+.form__input {
+  width: 100%;
+  padding-right: calc(var(--_error-icon-width) + (var(--_error-icon-margin-inline) * 2));
+
+  font-size: var(--_fs-sm);
+
+  border: 1px solid var(--input-border-color);
+  caret-color: var(--focus-color);
+
+  grid-area: 1 / 1 / 2 / -1;
+}
+
+.form__error-icon {
+  display: none;
+  margin-inline: var(--_error-icon-margin-inline);
+
+  grid-area: 1 / 2 / 2 / 3;
+  align-self: center;
+}
+
+.form__error_msg {
+  padding-block: var(--_space-2);
+
+  font-size: var(--_fs-2xs);
+  text-align: right;
+  color: var(--_red-400);
+
+  grid-area: 2 / 1 / 3 / -1;
+}

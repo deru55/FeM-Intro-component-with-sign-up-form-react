@@ -2,6 +2,8 @@ import { useState } from "react";
 
 import FormInput from "../FormInput/FormInput";
 
+import "./signupForm.css";
+
 type FormFields = "firstName" | "lastName" | "email" | "password";
 
 const SignupForm = () => {
@@ -11,20 +13,35 @@ const SignupForm = () => {
     email: "",
     password: "",
   };
-  const inputInitialErrors: Record<FormFields, boolean> = {
-    firstName: false,
-    lastName: false,
-    email: false,
-    password: false,
+  const inputInitialErrors: Record<FormFields, string> = {
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
   };
 
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [inputValues, setInputValues] = useState(inputInitialValues);
-  const [inputsHasError, setInputsHasError] = useState(inputInitialErrors);
+  const [inputsError, setInputsError] = useState(inputInitialErrors);
 
-  const validateInputs = (inputName: FormFields, inputValue: string): boolean => {
+  const validateInput = (inputName: FormFields, inputValue: string): string => {
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const labels = {
+      firstName: "First Name",
+      lastName: "Last Name",
+      email: "Email",
+      password: "Password",
+    };
 
-    switch (inputName) {
+    if (inputValue.trim() === "") {
+      return `${labels[inputName]} cannot be empty`;
+    } else if (inputName === "email" && !EMAIL_REGEX.test(inputValue)) {
+      return "Looks like this is not an email";
+    } else {
+      return "";
+    }
+
+    /* switch (inputName) {
       case "firstName":
       case "lastName":
       case "password":
@@ -33,7 +50,7 @@ const SignupForm = () => {
         return !EMAIL_REGEX.test(inputValue);
       default:
         return false;
-    }
+    } */
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
@@ -45,31 +62,33 @@ const SignupForm = () => {
       [inputName]: newValue,
     }));
 
-    if (inputsHasError[inputName]) {
-      setInputsHasError((prev) => ({
+    if (isSubmitted) {
+      setInputsError((prev) => ({
         ...prev,
-        [inputName]: validateInputs(inputName, newValue),
+        [inputName]: validateInput(inputName, newValue),
       }));
     }
   };
 
   const handleFormSubmit = (e: React.SubmitEvent<HTMLFormElement>): void => {
     e.preventDefault();
+    setIsSubmitted(true);
 
     const newErrors = (Object.keys(inputValues) as FormFields[]).reduce(
       (acc, inputName) => {
-        acc[inputName] = validateInputs(inputName, inputValues[inputName]);
+        acc[inputName] = validateInput(inputName, inputValues[inputName]);
         return acc;
       },
-      {} as Record<FormFields, boolean>,
+      {} as Record<FormFields, string>,
     );
-    const hasAnyError = Object.values(newErrors).some((hasError) => hasError);
+    const hasAnyError = Object.values(newErrors).some((hasErrorMsg) => hasErrorMsg);
 
     if (hasAnyError) {
-      setInputsHasError(newErrors);
+      setInputsError(newErrors);
     } else {
+      setIsSubmitted(false);
       setInputValues(inputInitialValues);
-      setInputsHasError(inputInitialErrors);
+      setInputsError(inputInitialErrors);
     }
   };
 
@@ -80,7 +99,7 @@ const SignupForm = () => {
         value={inputValues.firstName}
         placeholder="First Name"
         onChange={handleInputChange}
-        error={inputsHasError.firstName}
+        errorMsg={inputsError.firstName}
         ariaLabel="First Name"
       />
 
@@ -89,7 +108,7 @@ const SignupForm = () => {
         value={inputValues.lastName}
         placeholder="Last Name"
         onChange={handleInputChange}
-        error={inputsHasError.lastName}
+        errorMsg={inputsError.lastName}
         ariaLabel="Last Name"
       />
 
@@ -99,7 +118,7 @@ const SignupForm = () => {
         value={inputValues.email}
         placeholder="Email Address"
         onChange={handleInputChange}
-        error={inputsHasError.email}
+        errorMsg={inputsError.email}
         ariaLabel="Email Address"
       />
 
@@ -109,7 +128,7 @@ const SignupForm = () => {
         value={inputValues.password}
         placeholder="Password"
         onChange={handleInputChange}
-        error={inputsHasError.password}
+        errorMsg={inputsError.password}
         ariaLabel="Password"
       />
 
@@ -128,3 +147,6 @@ const SignupForm = () => {
 };
 
 export default SignupForm;
+/**
+ * TODO: Placeholders
+ * */
